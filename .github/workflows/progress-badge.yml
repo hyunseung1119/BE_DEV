@@ -1,0 +1,38 @@
+name: Update Progress Badge
+
+on:
+  push:
+    paths:
+      - 'PROGRESS.md'
+    branches: [main]
+
+jobs:
+  update-badge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Calculate Progress
+        id: progress
+        run: |
+          TOTAL=$(grep -c "⬜\|🔄\|✅" PROGRESS.md || echo 0)
+          DONE=$(grep -c "✅" PROGRESS.md || echo 0)
+          if [ "$TOTAL" -gt 0 ]; then
+            PERCENT=$((DONE * 100 / TOTAL))
+          else
+            PERCENT=0
+          fi
+          echo "percent=$PERCENT" >> $GITHUB_OUTPUT
+          echo "done=$DONE" >> $GITHUB_OUTPUT
+          echo "total=$TOTAL" >> $GITHUB_OUTPUT
+
+      - name: Update README badge
+        run: |
+          PERCENT=${{ steps.progress.outputs.percent }}
+          # Color based on progress
+          if [ "$PERCENT" -lt 25 ]; then COLOR="red"
+          elif [ "$PERCENT" -lt 50 ]; then COLOR="orange"
+          elif [ "$PERCENT" -lt 75 ]; then COLOR="yellow"
+          else COLOR="brightgreen"
+          fi
+          echo "Progress: $PERCENT% (${{ steps.progress.outputs.done }}/${{ steps.progress.outputs.total }})"

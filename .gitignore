@@ -1,0 +1,42 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+/bin/
+
+# Go
+/vendor/
+go.sum
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Docker volumes
+docker-data/
+
+# Test
+coverage.out
+coverage.html
+
+# Temp
+*.tmp
+*.log
+curriculum_*.txt
+
+# AWS credentials (NEVER commit)
+*.pem
+credentials
+aws-config.json
